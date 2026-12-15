@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b34">
+  <title>Тест по биологии — 3 варианта и 60 позиций</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand-mark">Б</span>
+        <span><strong>Биология</strong><small>тест и подготовка</small></span>
+      </a>
+      <span class="topbar-tag">Интерактивный тест</span>
+    </header>
+
+    <main id="top">
+      <section id="landing" class="hero-section">
+        <div class="hero-copy">
+          <span class="eyebrow">Проверка знаний</span>
+          <h1>Проверь себя<br><em>по вариантам</em></h1>
+          <p class="hero-description">Три отдельных варианта и общий набор из всех вопросов, которые удалось прочитать на фотографиях.</p>
+          <div class="feature-row">
+            <div class="feature"><span class="feature-icon">✓</span><span><b>Тренировка</b><small>проверка сразу после ответа</small></span></div>
+            <div class="feature"><span class="feature-icon">⌁</span><span><b>Экзамен</b><small>результат и ключи в конце</small></span></div>
+          </div>
+        </div>
+        <div class="setup-card">
+          <div class="card-kicker">Настройка теста</div>
+          <h2>С чего начнём?</h2>
+          <label class="field-label" for="variantSelect">Выбери вариант</label>
+          <select id="variantSelect" class="select-control">
+            <option value="1">Вариант 1 · 20 позиций</option>
+            <option value="2">Вариант 2 · 20 позиций</option>
+            <option value="3">Вариант 3 · 20 позиций</option>
+            <option value="all">Все варианты · 60 позиций</option>
+          </select>
+          <div class="mode-label">Режим прохождения</div>
+          <div class="mode-options">
+            <label class="mode-option">
+              <input type="radio" name="mode" value="training" checked>
+              <span class="mode-option-content"><span class="mode-title">Тренировка</span><span class="mode-description">Сразу узнаёшь, верно ли ответил.</span></span>
+              <span class="radio-dot"></span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="exam">
+              <span class="mode-option-content"><span class="mode-title">Экзамен</span><span class="mode-description">Ответы и результат — после сдачи.</span></span>
+              <span class="radio-dot"></span>
+            </label>
+          </div>
+          <div id="availableNotice" class="availability-notice">20 позиций: 19 вопросов доступны, вопрос № 1 отсутствует в архиве.</div>
+          <button id="startButton" class="primary-button">Начать тест <span aria-hidden="true">→</span></button>
+          <p class="source-note">Правильные ответы перенесены по зелёным отметкам на исходных фотографиях.</p>
+        </div>
+      </section>
+
+      <section class="how-section" aria-label="Как устроен тест">
+        <div class="section-heading"><span class="eyebrow">Два режима</span><h2>Выбирай, как проверять знания</h2></div>
+        <div class="how-grid">
+          <article class="how-card"><span class="how-number">01</span><h3>Тренировка</h3><p>Выбери ответ — сайт сразу подсветит правильный вариант и покажет, верно ли ты ответил.</p></article>
+          <article class="how-card"><span class="how-number">02</span><h3>Экзамен</h3><p>Проходи вопросы без подсказок. После завершения увидишь балл, процент и правильные ответы.</p></article>
+          <article class="how-card"><span class="how-number">03</span><h3>Разбор</h3><p>В итогах можно открыть каждый вопрос и сравнить свой ответ с ключом.</p></article>
+        </div>
+      </section>
+
+      <section class="notice-section">
+        <span class="notice-icon">i</span>
+        <div><strong>О составе вопросов</strong><p>В архиве 19 фотографий: вопросы № 2–20 для каждого из трёх вариантов. Фотографий вопроса № 1 нет, поэтому сайт оставляет три такие позиции пропущенными и не оценивает их. В общем тесте будет 60 позиций, из них 57 с вопросом и ответом.</p></div>
+      </section>
+    </main>
+
+    <section id="quizView" class="quiz-section" hidden>
+      <div class="quiz-toolbar">
+        <button id="backButton" class="text-button">← К выбору теста</button>
+        <div class="pill-row"><span id="modePill" class="pill"></span><span id="variantPill" class="pill"></span></div>
+      </div>
+      <div class="progress-block">
+        <div class="progress-top"><span id="progressText"></span><span id="questionCounter"></span></div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      </div>
+      <article class="question-card">
+        <div class="question-meta" id="questionMeta"></div>
+        <h2 id="questionText"></h2>
+        <div id="questionMedia" class="question-media" hidden></div>
+        <div id="optionsArea" class="options-area"></div>
+        <div id="feedback" class="feedback" hidden></div>
+        <p id="examHint" class="exam-hint" hidden>В экзамене правильный ответ не показывается до завершения.</p>
+      </article>
+      <div class="quiz-navigation">
+        <button id="prevButton" class="secondary-button">← Назад</button>
+        <div class="nav-right"><button id="nextButton" class="secondary-button">Следующий вопрос →</button><button id="finishButton" class="primary-button">Завершить</button></div>
+      </div>
+    </section>
+
+    <section id="resultView" class="result-section" hidden>
+      <div class="result-topline"><span class="eyebrow">Итоги прохождения</span><span class="pill">Результат</span></div>
+      <h1 id="resultTitle">Тест завершён</h1>
+      <p id="resultSubtitle" class="result-subtitle"></p>
+      <div class="score-card">
+        <div class="score-main"><span class="score-label">Правильные ответы</span><strong id="resultScore">0 / 0</strong><span id="resultPercent" class="score-percent">0%</span></div>
+        <div class="score-stats">
+          <div><span class="stat-dot green"></span><strong id="correctCount">0</strong><small>верно</small></div>
+          <div><span class="stat-dot red"></span><strong id="wrongCount">0</strong><small>ошибки</small></div>
+          <div><span class="stat-dot grey"></span><strong id="unansweredCount">0</strong><small>без ответа</small></div>
+          <div><span class="stat-dot grey"></span><strong id="missingCount">0</strong><small>нет в архиве</small></div>
+        </div>
+      </div>
+      <p id="resultNote" class="result-note"></p>
+      <div class="result-actions"><button id="restartButton" class="primary-button">Пройти ещё раз</button><button id="homeButton" class="secondary-button">Выбрать другой тест</button></div>
+      <div class="review-heading"><div><span class="eyebrow">Проверка ответов</span><h2>Правильные ответы</h2></div><span class="review-count">Все вопросы по порядку</span></div>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+
+    <footer class="footer"><span>Учебный тест по материалам из загруженного архива</span><span>Работает без интернета</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
